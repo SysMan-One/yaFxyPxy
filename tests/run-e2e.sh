@@ -16,7 +16,7 @@ import json, sys
 m = json.load(open(sys.argv[1])); m["background"]["scripts"].append("seed.js"); m["permissions"].append("tabs")
 json.dump(m, open(sys.argv[1], "w"))
 P
-(cd "$work/build" && zip -qr "$work/prof/extensions/yafxypxy@workbench.local.xpi" .)
+(cd "$work/build" && zip -qr "$work/prof/extensions/yafxypxy@starlet.xpi" .)
 cat > "$work/prof/user.js" <<'P'
 user_pref("xpinstall.signatures.required", false);
 user_pref("extensions.autoDisableScopes", 0);

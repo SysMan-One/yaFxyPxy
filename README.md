@@ -40,13 +40,19 @@ direct (an option).
 - A proxy that does not answer makes the request fail, unless "go direct if the
   proxy is down" is set for it.
 - Private windows: allow the extension there in about:addons.
-- Firefox 128 or later (Manifest V3).
+- Firefox 140 or later (Manifest V3).
 
 ## Build and test
 
     ./build.sh [outdir]          # -> yafxypxy-<version>.xpi (unsigned)
     tests/run-unit.sh            # pattern/routing logic, headless Firefox
     tests/run-e2e.sh             # installs a test build, routes pages to a local test proxy
+
+Signing (AMO API keys in `~/.netrc` as
+`machine addons.mozilla.org login <JWT issuer> password <JWT secret>`):
+
+    tools/amo-sign.py <file.xpi> [outdir]      # unlisted: signed for self-distribution
+    tools/amo-sign.py <file.xpi> --listed      # public listing on addons.mozilla.org (reviewed)
 
 Try it: about:debugging -> This Firefox -> Load Temporary Add-on -> manifest.json.
 A permanent install needs a signed .xpi (addons.mozilla.org, "on your own"

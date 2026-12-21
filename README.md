@@ -1,5 +1,7 @@
 # yaFxyPxy
 
+**English** | [Русский](README_RU.md)
+
 A small Firefox extension in the spirit of FoxyProxy, only simpler: a list of
 proxies with one of them active, and patterns that send traffic either through
 that proxy or directly.  Made with BroProxy in mind (SOCKS5/4 and HTTP on one

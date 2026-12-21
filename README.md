@@ -5,6 +5,16 @@ proxies with one of them active, and patterns that send traffic either through
 that proxy or directly.  Made with BroProxy in mind (SOCKS5/4 and HTTP on one
 port, 3128 by default), works with any SOCKS5, SOCKS4, HTTP or HTTPS proxy.
 
+## Download
+
+Signed by Mozilla, for Firefox 140 or later - the latest release:
+
+- GitHub: https://github.com/SysMan-One/yaFxyPxy/releases/latest
+- GitLab: https://gitlab.com/SysMan-One/yaFxyPxy/-/releases/permalink/latest
+
+Download `yafxypxy-<version>.xpi` and drop it onto a Firefox window, or
+about:addons -> gear -> "Install Add-on From File".
+
 ## Use
 
 - **Toolbar button**: the big button switches the current site (with its

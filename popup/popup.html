@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../lib/common.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <strong>yaFxyPxy</strong>
+    <a href="#" id="settings" data-i18n="popupSettings"></a>
+  </header>
+
+  <section id="site">
+    <div id="host" class="host"></div>
+    <button id="toggle" class="toggle"></button>
+    <div id="hint" class="hint"></div>
+    <div id="route" class="route"></div>
+    <div class="row">
+      <a href="#" id="reset" data-i18n="popupResetSite" hidden></a>
+      <a href="#" id="reload" data-i18n="popupReload" hidden></a>
+    </div>
+  </section>
+  <section id="nosite" hidden><span data-i18n="popupNoSite"></span></section>
+
+  <section class="grid">
+    <label for="proxy" data-i18n="popupProxy"></label>
+    <select id="proxy"></select>
+    <label for="mode" data-i18n="popupMode"></label>
+    <select id="mode">
+      <option value="rules" data-i18n="modeRules"></option>
+      <option value="direct" data-i18n="modeDirect"></option>
+      <option value="proxy" data-i18n="modeProxy"></option>
+    </select>
+  </section>
+
+  <details id="addbox">
+    <summary data-i18n="popupAddTo"></summary>
+    <div class="row">
+      <input id="pattern" type="text" spellcheck="false">
+    </div>
+    <div class="row">
+      <select id="target"></select>
+      <button id="add" data-i18n="popupAdd"></button>
+    </div>
+    <div id="added" class="hint"></div>
+  </details>
+
+  <div id="error" class="error" hidden></div>
+
+  <script src="../lib/rules.js"></script>
+  <script src="../lib/ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

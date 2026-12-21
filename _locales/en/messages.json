@@ -1,0 +1,271 @@
+{
+  "extName": {
+    "message": "yaFxyPxy"
+  },
+  "extDescription": {
+    "message": "Routes traffic through proxies or directly by host and URL patterns."
+  },
+  "modeRules": {
+    "message": "By rules"
+  },
+  "modeDirect": {
+    "message": "Everything direct (off)"
+  },
+  "modeProxy": {
+    "message": "Everything through the proxy"
+  },
+  "actionProxy": {
+    "message": "Through the proxy"
+  },
+  "popupProxy": {
+    "message": "Proxy"
+  },
+  "popupMode": {
+    "message": "Mode"
+  },
+  "popupSite": {
+    "message": "This site"
+  },
+  "popupAdd": {
+    "message": "Add"
+  },
+  "popupAddTo": {
+    "message": "Add pattern to"
+  },
+  "popupNewSet": {
+    "message": "new set →"
+  },
+  "popupAdded": {
+    "message": "Added to “$A$”",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "popupLastError": {
+    "message": "Last proxy error"
+  },
+  "popupNoSite": {
+    "message": "No web page in this tab"
+  },
+  "routeDirect": {
+    "message": "direct"
+  },
+  "routeVia": {
+    "message": "via $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonRule": {
+    "message": "set “$A$”, pattern $B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reasonDefault": {
+    "message": "default action"
+  },
+  "reasonLocal": {
+    "message": "local address"
+  },
+  "reasonModeDirect": {
+    "message": "mode: everything direct"
+  },
+  "reasonModeProxy": {
+    "message": "mode: everything through the proxy"
+  },
+  "reasonNoHost": {
+    "message": "not a network address"
+  },
+  "reasonMissingProxy": {
+    "message": "no usable active proxy"
+  },
+  "optActiveProxy": {
+    "message": "Active proxy"
+  },
+  "optUse": {
+    "message": "use"
+  },
+  "reasonSite": {
+    "message": "site button for $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupViaProxy": {
+    "message": "Through the proxy: ON"
+  },
+  "popupDirectNow": {
+    "message": "Through the proxy: OFF"
+  },
+  "popupToggleHint": {
+    "message": "Click to switch for $A$ and its subdomains",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupResetSite": {
+    "message": "Back to the rules for this site"
+  },
+  "popupNoProxyYet": {
+    "message": "Add a proxy in the settings first"
+  },
+  "popupReload": {
+    "message": "Reload the page to apply"
+  },
+  "optSiteToggles": {
+    "message": "Per-site switches (the popup button; they beat the rule sets)"
+  },
+  "optNoSiteToggles": {
+    "message": "none yet"
+  },
+  "actionDirect": {
+    "message": "Direct"
+  },
+  "noProxies": {
+    "message": "no proxies defined"
+  },
+  "optTitle": {
+    "message": "yaFxyPxy settings"
+  },
+  "optSave": {
+    "message": "Save"
+  },
+  "optRevert": {
+    "message": "Revert"
+  },
+  "optSaved": {
+    "message": "Saved"
+  },
+  "optUnsaved": {
+    "message": "Unsaved changes"
+  },
+  "optPermMissing": {
+    "message": "The extension has no access to sites, so it cannot route traffic."
+  },
+  "optPermGrant": {
+    "message": "Grant access"
+  },
+  "optPrivateHint": {
+    "message": "For private windows allow the extension in about:addons → yaFxyPxy → “Run in Private Windows”."
+  },
+  "optGeneral": {
+    "message": "General"
+  },
+  "optMode": {
+    "message": "Mode"
+  },
+  "optDefaultAction": {
+    "message": "When no rule set matches"
+  },
+  "optBypassLocal": {
+    "message": "Always direct for localhost, private networks, *.local and single-label names"
+  },
+  "optProxies": {
+    "message": "Proxies"
+  },
+  "optAddProxy": {
+    "message": "Add proxy"
+  },
+  "optName": {
+    "message": "Name"
+  },
+  "optType": {
+    "message": "Type"
+  },
+  "optHost": {
+    "message": "Host"
+  },
+  "optPort": {
+    "message": "Port"
+  },
+  "optUser": {
+    "message": "User"
+  },
+  "optPassword": {
+    "message": "Password"
+  },
+  "optProxyDNS": {
+    "message": "DNS through the proxy (SOCKS)"
+  },
+  "optFallbackDirect": {
+    "message": "Go direct if the proxy is down"
+  },
+  "optDelete": {
+    "message": "Delete"
+  },
+  "optRuleSets": {
+    "message": "Rule sets (checked top to bottom, the first match wins)"
+  },
+  "optAddRuleSet": {
+    "message": "Add rule set"
+  },
+  "optEnabled": {
+    "message": "On"
+  },
+  "optAction": {
+    "message": "Route"
+  },
+  "optUp": {
+    "message": "Up"
+  },
+  "optDown": {
+    "message": "Down"
+  },
+  "optPatternsCount": {
+    "message": "$A$ patterns",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSyntaxTitle": {
+    "message": "Pattern syntax"
+  },
+  "optTest": {
+    "message": "Test a URL (with the unsaved settings)"
+  },
+  "optBackup": {
+    "message": "Backup"
+  },
+  "optExport": {
+    "message": "Export"
+  },
+  "optExportPasswords": {
+    "message": "include passwords"
+  },
+  "optImport": {
+    "message": "Import…"
+  },
+  "optImportDone": {
+    "message": "Imported; check and save"
+  },
+  "optImportFailed": {
+    "message": "Import failed: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "optBadProxy": {
+    "message": "host and port are required"
+  }
+}

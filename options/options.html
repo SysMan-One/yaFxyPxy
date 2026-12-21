@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>yaFxyPxy</title>
+  <link rel="stylesheet" href="../lib/common.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="bar">
+    <h1 data-i18n="optTitle"></h1>
+    <span id="state" class="hint"></span>
+    <button id="revert" data-i18n="optRevert"></button>
+    <button id="save" class="primary" data-i18n="optSave"></button>
+  </div>
+
+  <main>
+    <div id="perm" class="banner" hidden>
+      <span data-i18n="optPermMissing"></span>
+      <button id="grant" data-i18n="optPermGrant"></button>
+    </div>
+
+    <section>
+      <h2 data-i18n="optGeneral"></h2>
+      <div class="grid">
+        <label for="mode" data-i18n="optMode"></label>
+        <select id="mode">
+          <option value="rules" data-i18n="modeRules"></option>
+          <option value="direct" data-i18n="modeDirect"></option>
+          <option value="proxy" data-i18n="modeProxy"></option>
+        </select>
+        <label for="defaultAction" data-i18n="optDefaultAction"></label>
+        <select id="defaultAction">
+          <option value="direct" data-i18n="actionDirect"></option>
+          <option value="proxy" data-i18n="actionProxy"></option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="bypassLocal"> <span data-i18n="optBypassLocal"></span></label>
+      <p class="hint" data-i18n="optPrivateHint"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="optProxies"></h2>
+      <div id="proxies"></div>
+      <button id="addProxy" data-i18n="optAddProxy"></button>
+    </section>
+
+    <section>
+      <h2 data-i18n="optSiteToggles"></h2>
+      <div id="sites"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="optRuleSets"></h2>
+      <div id="sets"></div>
+      <button id="addSet" data-i18n="optAddRuleSet"></button>
+      <details class="syntax">
+        <summary data-i18n="optSyntaxTitle"></summary>
+<pre>.ru                 ru and every *.ru            (example.com = .example.com)
+*google*            any host with "google" in it  (* any run, ? one char)
+*.example.com       subdomains only, not example.com itself
+10.0.0.0/8  fd00::/8  192.168.1.10   IP literals
+!mail.google.com    exception inside the set
+# comment</pre>
+      </details>
+    </section>
+
+    <section>
+      <h2 data-i18n="optTest"></h2>
+      <div class="row">
+        <input type="url" id="testUrl" placeholder="https://www.google.ru/" spellcheck="false">
+      </div>
+      <div id="testOut" class="route"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="optBackup"></h2>
+      <div class="row">
+        <button id="export" data-i18n="optExport"></button>
+        <label class="check"><input type="checkbox" id="exportPw"> <span data-i18n="optExportPasswords"></span></label>
+        <button id="import" data-i18n="optImport"></button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+      <div id="backupOut" class="hint"></div>
+    </section>
+  </main>
+
+  <script src="../lib/rules.js"></script>
+  <script src="../lib/ui.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

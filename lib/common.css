@@ -1,0 +1,20 @@
+:root {
+  --bg: #fff; --fg: #1d1d1f; --muted: #6b6b70; --line: #d8d8dc; --card: #f6f6f8;
+  --accent: #1e8449; --accent-fg: #fff; --off: #8a8a90; --err: #c0392b;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1c1b22; --fg: #ececf0; --muted: #a0a0a8; --line: #3a3944; --card: #26252e;
+          --accent: #27ae60; --off: #5c5b66; --err: #e74c3c; }
+}
+body { background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; margin: 0; }
+a { color: var(--accent); }
+input, select, textarea, button { font: inherit; color: inherit; }
+input[type=text], input[type=number], input[type=password], input[type=url], select, textarea {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px;
+}
+button { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.hint { color: var(--muted); font-size: 12px; }
+.error { color: var(--err); font-size: 12px; }
+.row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }

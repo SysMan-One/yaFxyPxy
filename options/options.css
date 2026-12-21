@@ -1,0 +1,21 @@
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 10px; align-items: center;
+       padding: 10px 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar h1 { font-size: 18px; margin: 0; flex: 1; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+main { max-width: 980px; padding: 8px 24px 40px; }
+h2 { font-size: 15px; margin: 22px 0 8px; }
+.grid { display: grid; grid-template-columns: max-content 260px; gap: 6px 12px; align-items: center; }
+.check { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; margin-top: 6px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px 8px; margin-bottom: 8px; }
+.card.active { border-color: var(--accent); }
+.card.disabled { opacity: .6; }
+.card .row:first-child { margin-top: 0; }
+.card textarea { width: 100%; box-sizing: border-box; margin-top: 6px; font-family: ui-monospace, monospace; font-size: 13px; }
+.name { width: 150px; } .host { width: 200px; } .port { width: 80px; }
+.grow { flex: 1; }
+.site .sitehost { min-width: 260px; font-family: ui-monospace, monospace; }
+.banner { background: #fdecea; color: #7b1d16; border-radius: 6px; padding: 8px 12px; margin-top: 12px;
+          display: flex; gap: 12px; align-items: center; }
+.syntax pre { background: var(--card); padding: 8px 10px; border-radius: 6px; font-size: 12px; overflow-x: auto; }
+.route { margin-top: 6px; }
+.row input[type=url] { flex: 1; }

@@ -1,0 +1,271 @@
+{
+  "extName": {
+    "message": "yaFxyPxy"
+  },
+  "extDescription": {
+    "message": "Направляет трафик через прокси или напрямую по шаблонам хостов и URL."
+  },
+  "modeRules": {
+    "message": "По правилам"
+  },
+  "modeDirect": {
+    "message": "Всё напрямую (выкл.)"
+  },
+  "modeProxy": {
+    "message": "Всё через прокси"
+  },
+  "actionProxy": {
+    "message": "Через прокси"
+  },
+  "popupProxy": {
+    "message": "Прокси"
+  },
+  "popupMode": {
+    "message": "Режим"
+  },
+  "popupSite": {
+    "message": "Этот сайт"
+  },
+  "popupAdd": {
+    "message": "Добавить"
+  },
+  "popupAddTo": {
+    "message": "Добавить шаблон в"
+  },
+  "popupNewSet": {
+    "message": "новый набор →"
+  },
+  "popupAdded": {
+    "message": "Добавлено в «$A$»",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSettings": {
+    "message": "Настройки"
+  },
+  "popupLastError": {
+    "message": "Последняя ошибка прокси"
+  },
+  "popupNoSite": {
+    "message": "В этой вкладке нет веб-страницы"
+  },
+  "routeDirect": {
+    "message": "напрямую"
+  },
+  "routeVia": {
+    "message": "через $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonRule": {
+    "message": "набор «$A$», шаблон $B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reasonDefault": {
+    "message": "действие по умолчанию"
+  },
+  "reasonLocal": {
+    "message": "локальный адрес"
+  },
+  "reasonModeDirect": {
+    "message": "режим: всё напрямую"
+  },
+  "reasonModeProxy": {
+    "message": "режим: всё через прокси"
+  },
+  "reasonNoHost": {
+    "message": "не сетевой адрес"
+  },
+  "reasonMissingProxy": {
+    "message": "нет рабочего активного прокси"
+  },
+  "optActiveProxy": {
+    "message": "Активный прокси"
+  },
+  "optUse": {
+    "message": "использовать"
+  },
+  "reasonSite": {
+    "message": "кнопка сайта для $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupViaProxy": {
+    "message": "Через прокси: ВКЛ"
+  },
+  "popupDirectNow": {
+    "message": "Через прокси: ВЫКЛ"
+  },
+  "popupToggleHint": {
+    "message": "Нажмите, чтобы переключить для $A$ и поддоменов",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupResetSite": {
+    "message": "Вернуть этот сайт правилам"
+  },
+  "popupNoProxyYet": {
+    "message": "Сначала добавьте прокси в настройках"
+  },
+  "popupReload": {
+    "message": "Обновите страницу, чтобы применить"
+  },
+  "optSiteToggles": {
+    "message": "Переключатели сайтов (кнопка в popup; важнее наборов правил)"
+  },
+  "optNoSiteToggles": {
+    "message": "пока нет"
+  },
+  "actionDirect": {
+    "message": "Напрямую"
+  },
+  "noProxies": {
+    "message": "прокси не заданы"
+  },
+  "optTitle": {
+    "message": "Настройки yaFxyPxy"
+  },
+  "optSave": {
+    "message": "Сохранить"
+  },
+  "optRevert": {
+    "message": "Отменить"
+  },
+  "optSaved": {
+    "message": "Сохранено"
+  },
+  "optUnsaved": {
+    "message": "Есть несохранённые изменения"
+  },
+  "optPermMissing": {
+    "message": "У расширения нет доступа к сайтам, поэтому оно не может направлять трафик."
+  },
+  "optPermGrant": {
+    "message": "Разрешить доступ"
+  },
+  "optPrivateHint": {
+    "message": "Для приватных окон разрешите расширение: about:addons → yaFxyPxy → «Запуск в приватных окнах»."
+  },
+  "optGeneral": {
+    "message": "Общие"
+  },
+  "optMode": {
+    "message": "Режим"
+  },
+  "optDefaultAction": {
+    "message": "Если ни один набор не подошёл"
+  },
+  "optBypassLocal": {
+    "message": "Всегда напрямую для localhost, частных сетей, *.local и имён без точки"
+  },
+  "optProxies": {
+    "message": "Прокси"
+  },
+  "optAddProxy": {
+    "message": "Добавить прокси"
+  },
+  "optName": {
+    "message": "Имя"
+  },
+  "optType": {
+    "message": "Тип"
+  },
+  "optHost": {
+    "message": "Хост"
+  },
+  "optPort": {
+    "message": "Порт"
+  },
+  "optUser": {
+    "message": "Пользователь"
+  },
+  "optPassword": {
+    "message": "Пароль"
+  },
+  "optProxyDNS": {
+    "message": "DNS через прокси (SOCKS)"
+  },
+  "optFallbackDirect": {
+    "message": "Напрямую, если прокси недоступен"
+  },
+  "optDelete": {
+    "message": "Удалить"
+  },
+  "optRuleSets": {
+    "message": "Наборы правил (проверяются сверху вниз, срабатывает первый подошедший)"
+  },
+  "optAddRuleSet": {
+    "message": "Добавить набор"
+  },
+  "optEnabled": {
+    "message": "Вкл."
+  },
+  "optAction": {
+    "message": "Куда"
+  },
+  "optUp": {
+    "message": "Выше"
+  },
+  "optDown": {
+    "message": "Ниже"
+  },
+  "optPatternsCount": {
+    "message": "шаблонов: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSyntaxTitle": {
+    "message": "Синтаксис шаблонов"
+  },
+  "optTest": {
+    "message": "Проверить URL (с несохранёнными настройками)"
+  },
+  "optBackup": {
+    "message": "Резервная копия"
+  },
+  "optExport": {
+    "message": "Экспорт"
+  },
+  "optExportPasswords": {
+    "message": "с паролями"
+  },
+  "optImport": {
+    "message": "Импорт…"
+  },
+  "optImportDone": {
+    "message": "Импортировано; проверьте и сохраните"
+  },
+  "optImportFailed": {
+    "message": "Ошибка импорта: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "optBadProxy": {
+    "message": "нужны хост и порт"
+  }
+}

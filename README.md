@@ -68,3 +68,7 @@ Try it: about:debugging -> This Firefox -> Load Temporary Add-on -> manifest.jso
 A permanent install needs a signed .xpi (addons.mozilla.org, "on your own"
 distribution), or Firefox ESR/Developer/Nightly with
 `xpinstall.signatures.required = false`.
+
+## License
+
+Apache License 2.0 - see [LICENSE](LICENSE) and [NOTICE](NOTICE).

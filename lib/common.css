@@ -7,6 +7,7 @@
   :root { --bg: #1c1b22; --fg: #ececf0; --muted: #a0a0a8; --line: #3a3944; --card: #26252e;
           --accent: #27ae60; --off: #5c5b66; --err: #e74c3c; }
 }
+[hidden] { display: none !important; }
 body { background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; margin: 0; }
 a { color: var(--accent); }
 input, select, textarea, button { font: inherit; color: inherit; }

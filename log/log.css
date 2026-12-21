@@ -1,0 +1,16 @@
+body { padding: 0 0 20px; }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; align-items: center;
+       padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .check { margin-top: 0; display: inline-flex; gap: 4px; align-items: center; }
+#filter { width: 320px; }
+.grow { flex: 1; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; table-layout: fixed; }
+th { text-align: left; font-weight: 600; color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--line); }
+th:nth-child(1) { width: 80px; } th:nth-child(2) { width: 190px; } th:nth-child(3) { width: 55px; }
+th:nth-child(5) { width: 95px; } th:nth-child(6) { width: 190px; } th:nth-child(7) { width: 230px; }
+td { padding: 3px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+tr.proxy td.route { color: var(--accent); font-weight: 600; }
+tr.direct td.route { color: var(--muted); }
+tr.bad td.result { color: var(--err); font-weight: 600; }
+td.url { font-family: ui-monospace, monospace; }
+#empty, #hint { padding: 0 12px; }

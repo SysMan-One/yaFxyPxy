@@ -28,7 +28,9 @@ browser.storage.onChanged.addListener((changes, area) => {
 /* ------------------------------------------------------------ routing */
 
 function route(details) {
-  return YFP.proxyInfo(compiled, YFP.decide(compiled, details.url).action);
+  const d = YFP.decide(compiled, details.url);
+  logRequest(details, d);
+  return YFP.proxyInfo(compiled, d.action);
 }
 
 browser.proxy.onRequest.addListener(
@@ -51,6 +53,7 @@ function credentialsFor(details) {
   if (!p) return {};
   const n = (authTries.get(details.requestId) || 0) + 1;
   authTries.set(details.requestId, n);
+  logUpdate(details.requestId, { auth: n });
   if (n > 1) {
     /* Stored credentials were rejected: let Firefox ask the user. */
     lastError = { time: Date.now(), message: "proxy " + p.name + ": credentials rejected" };
@@ -65,9 +68,77 @@ browser.webRequest.onAuthRequired.addListener(
   ["blocking"]
 );
 
-const forget = (details) => authTries.delete(details.requestId);
-browser.webRequest.onCompleted.addListener(forget, { urls: ["<all_urls>"] });
-browser.webRequest.onErrorOccurred.addListener(forget, { urls: ["<all_urls>"] });
+/* What became of a request: the status or the error, and the proxy really used. */
+function actual(details) {
+  const pi = details.proxyInfo;
+  return pi && pi.type !== "direct" ? pi.type + " " + pi.host + ":" + pi.port : "direct";
+}
+
+browser.webRequest.onCompleted.addListener((details) => {
+  authTries.delete(details.requestId);
+  logUpdate(details.requestId, { status: details.statusCode, actual: actual(details) });
+}, { urls: ["<all_urls>"] });
+
+browser.webRequest.onBeforeRedirect.addListener((details) => {
+  logUpdate(details.requestId, { status: details.statusCode, redirect: true, actual: actual(details) });
+}, { urls: ["<all_urls>"] });
+
+browser.webRequest.onErrorOccurred.addListener((details) => {
+  authTries.delete(details.requestId);
+  logUpdate(details.requestId, { error: details.error, actual: actual(details) });
+}, { urls: ["<all_urls>"] });
+
+/* ---------------------------------------------------------------- log */
+
+/*
+ * The last LOG_MAX routing decisions, in memory only (gone with the
+ * background page), pushed live to open log windows over a port "log".
+ */
+const LOG_MAX = 1000;
+const log = [];
+const logByReq = new Map();         /* requestId -> its latest entry */
+const logPorts = new Set();
+let logSeq = 0;
+
+function logPost(m) {
+  for (const p of logPorts) p.postMessage(m);
+}
+
+function logRequest(details, d) {
+  if (details.type === "speculative") return;   /* a pre-connect, not a request: never completes */
+  const e = {
+    seq: ++logSeq, t: Date.now(), req: details.requestId, tab: details.tabId,
+    type: details.type, method: details.method, url: String(details.url).slice(0, 1000),
+    action: d.action, reason: d.reason, set: d.set, pattern: d.pattern, site: d.site,
+    via: d.action === "proxy" && compiled.proxy
+      ? compiled.proxy.name + " (" + compiled.proxy.type + " " + compiled.proxy.host + ":" + compiled.proxy.port + ")" : null
+  };
+  log.push(e);
+  if (log.length > LOG_MAX) {
+    const old = log.shift();
+    if (logByReq.get(old.req) === old) logByReq.delete(old.req);
+  }
+  logByReq.set(e.req, e);
+  logPost({ add: e });
+}
+
+function logUpdate(req, patch) {
+  const e = logByReq.get(req);
+  if (!e) return;
+  Object.assign(e, patch);
+  if (patch.status !== undefined || patch.error) logByReq.delete(req);
+  logPost({ upd: e });
+}
+
+browser.runtime.onConnect.addListener((port) => {
+  if (port.name !== "log") return;
+  logPorts.add(port);
+  port.onDisconnect.addListener(() => logPorts.delete(port));
+  port.onMessage.addListener((m) => {
+    if (m && m.cmd === "clear") { log.length = 0; logByReq.clear(); logPost({ cleared: true }); }
+  });
+  port.postMessage({ init: log, max: LOG_MAX });
+});
 
 /* -------------------------------------------------------------- badge */
 

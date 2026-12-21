@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="logTitle"></title>
+  <link rel="stylesheet" href="../lib/common.css">
+  <link rel="stylesheet" href="log.css">
+</head>
+<body>
+  <div class="bar">
+    <input type="search" id="filter" data-i18n-placeholder="logFilter" spellcheck="false">
+    <select id="kind">
+      <option value="all" data-i18n="logAll"></option>
+      <option value="proxy" data-i18n="logProxy"></option>
+      <option value="direct" data-i18n="logDirect"></option>
+      <option value="errors" data-i18n="logErrors"></option>
+    </select>
+    <label class="check"><input type="checkbox" id="system"> <span data-i18n="logSystem"></span></label>
+    <label class="check" id="tabbox" hidden><input type="checkbox" id="onlytab" checked> <span id="tablabel"></span></label>
+    <span class="grow"></span>
+    <span id="count" class="hint"></span>
+    <button id="pause" data-i18n="logPause"></button>
+    <button id="clear" data-i18n="logClear"></button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th data-i18n="logTime"></th>
+        <th data-i18n="logRoute"></th>
+        <th data-i18n="logMethod"></th>
+        <th>URL</th>
+        <th data-i18n="logType"></th>
+        <th data-i18n="logResult"></th>
+        <th data-i18n="logReason"></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" class="hint" data-i18n="logEmpty"></p>
+  <p id="hint" class="hint"></p>
+
+  <script src="../lib/rules.js"></script>
+  <script src="../lib/ui.js"></script>
+  <script src="log.js"></script>
+</body>
+</html>

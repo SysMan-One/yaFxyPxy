@@ -135,6 +135,90 @@
   "optNoSiteToggles": {
     "message": "none yet"
   },
+  "popupLog": {
+    "message": "Log"
+  },
+  "logTitle": {
+    "message": "yaFxyPxy - request log"
+  },
+  "logFilter": {
+    "message": "filter: host, URL, proxy, rule…"
+  },
+  "logAll": {
+    "message": "all"
+  },
+  "logProxy": {
+    "message": "through the proxy"
+  },
+  "logDirect": {
+    "message": "direct"
+  },
+  "logErrors": {
+    "message": "errors"
+  },
+  "logOnlyTab": {
+    "message": "only tab $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPause": {
+    "message": "Pause"
+  },
+  "logResume": {
+    "message": "Resume"
+  },
+  "logClear": {
+    "message": "Clear"
+  },
+  "logTime": {
+    "message": "Time"
+  },
+  "logRoute": {
+    "message": "Route"
+  },
+  "logMethod": {
+    "message": "Method"
+  },
+  "logType": {
+    "message": "Type"
+  },
+  "logResult": {
+    "message": "Result"
+  },
+  "logReason": {
+    "message": "Why"
+  },
+  "logEmpty": {
+    "message": "No requests yet - open or reload a page."
+  },
+  "logHint": {
+    "message": "Kept in memory only: the last $A$ requests, gone when Firefox restarts.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShown": {
+    "message": "shown $A$ of $B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "logProxyAuth": {
+    "message": "proxy login"
+  },
+  "logSystem": {
+    "message": "Firefox's own requests"
+  },
   "actionDirect": {
     "message": "Direct"
   },

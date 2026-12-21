@@ -135,6 +135,90 @@
   "optNoSiteToggles": {
     "message": "пока нет"
   },
+  "popupLog": {
+    "message": "Журнал"
+  },
+  "logTitle": {
+    "message": "yaFxyPxy - журнал запросов"
+  },
+  "logFilter": {
+    "message": "фильтр: хост, URL, прокси, правило…"
+  },
+  "logAll": {
+    "message": "все"
+  },
+  "logProxy": {
+    "message": "через прокси"
+  },
+  "logDirect": {
+    "message": "напрямую"
+  },
+  "logErrors": {
+    "message": "ошибки"
+  },
+  "logOnlyTab": {
+    "message": "только вкладка $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPause": {
+    "message": "Пауза"
+  },
+  "logResume": {
+    "message": "Продолжить"
+  },
+  "logClear": {
+    "message": "Очистить"
+  },
+  "logTime": {
+    "message": "Время"
+  },
+  "logRoute": {
+    "message": "Маршрут"
+  },
+  "logMethod": {
+    "message": "Метод"
+  },
+  "logType": {
+    "message": "Тип"
+  },
+  "logResult": {
+    "message": "Итог"
+  },
+  "logReason": {
+    "message": "Почему"
+  },
+  "logEmpty": {
+    "message": "Запросов пока нет - откройте или обновите страницу."
+  },
+  "logHint": {
+    "message": "Только в памяти: последние $A$ запросов, пропадают при перезапуске Firefox.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShown": {
+    "message": "показано $A$ из $B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "logProxyAuth": {
+    "message": "вход на прокси"
+  },
+  "logSystem": {
+    "message": "собственные запросы Firefox"
+  },
   "actionDirect": {
     "message": "Напрямую"
   },

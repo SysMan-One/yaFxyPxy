@@ -107,6 +107,13 @@ $("add").addEventListener("click", async () => {
   changed();
 });
 
+$("openlog").addEventListener("click", (e) => {
+  e.preventDefault();
+  browser.windows.create({ type: "popup", width: 1100, height: 600,
+    url: browser.runtime.getURL("log/log.html") + (tab && tab.id >= 0 ? "?tab=" + tab.id : "") });
+  window.close();
+});
+
 $("settings").addEventListener("click", (e) => {
   e.preventDefault();
   browser.runtime.openOptionsPage();

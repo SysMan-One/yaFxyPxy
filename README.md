@@ -22,6 +22,10 @@ about:addons -> gear -> "Install Add-on From File".
   The badge shows `P` on tabs that go through the proxy, `off` / `all` when the
   mode sends everything direct / through the proxy.  Also there: the active
   proxy, the mode, and "add a pattern to a rule set".
+- **Log** (popup -> Log): every request with its route (which proxy or
+  direct), why (rule set and pattern, site button, default), the result
+  (status or error) - filter by text, proxy/direct/errors, this tab only.
+  Kept in memory only, the last 1000 requests.
 - **Settings** (about:addons -> yaFxyPxy -> Options): proxies (the radio button
   picks the active one), the per-site switches, rule sets, a URL tester,
   export/import.

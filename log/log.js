@@ -87,7 +87,8 @@ let max = 1000;
 function counts() {
   const shown = [...rows.values()].filter((r) => !r.hidden).length;
   $("count").textContent = msg("logShown", shown, entries.size);
-  $("empty").hidden = entries.size > 0;
+  $("empty").hidden = shown > 0;
+  $("empty").textContent = entries.size ? msg("logAllHidden", entries.size) : msg("logEmpty");
 }
 
 function handle(m) {

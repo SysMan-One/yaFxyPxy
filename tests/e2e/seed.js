@@ -2,6 +2,9 @@
    extension so it starts from stored settings, then open the test pages. */
 "use strict";
 (async () => {
+  /* every start of the background page: how much log it got back */
+  logReady.then(() => dump("E2E LOGSTART " + log.length + " at " + Date.now() + "\n"));
+  browser.runtime.onSuspend.addListener(() => dump("E2E SUSPEND " + log.length + " at " + Date.now() + "\n"));
   if (!(await browser.storage.local.get("config")).config) {
     await browser.storage.local.set({ config: {
       proxies: [{ id: "t", name: "test", type: "http", host: "127.0.0.1", port: Number("@PORT@"),
@@ -15,6 +18,9 @@
     browser.runtime.reload();
     return;
   }
+  /* open the pages once, not again when Firefox wakes the suspended page */
+  if ((await browser.storage.session.get("e2eOpened")).e2eOpened) return;
+  await browser.storage.session.set({ e2eOpened: true });
   for (const u of ["http://www.alpha.test/a", "http://beta.test/b", "http://sub.gamma.test/g",
                    "http://alpha.ru/r", "http://alpha-off.test/o"])
     await browser.tabs.create({ url: u });

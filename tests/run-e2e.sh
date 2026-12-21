@@ -1,6 +1,8 @@
 #!/bin/sh
 # End-to-end: installs a test build of the extension into a throw-away headless
 # Firefox profile, routes test pages to tests/e2e/proxy.py and checks its log.
+# IDLE=1: let Firefox suspend the background script after 2 s idle and check
+# that a request made 20 s later (page /a refreshes to /late) is still routed.
 set -e
 here=$(cd "$(dirname "$0")" && pwd); src=$(dirname "$here")
 work=$(mktemp -d "${TMPDIR:-/tmp}/yfp-e2e.XXXXXX")
@@ -28,11 +30,60 @@ user_pref("browser.shell.checkDefaultBrowser", false);
 user_pref("datareporting.policy.dataSubmissionEnabled", false);
 user_pref("toolkit.telemetry.reportingpolicy.firstRun", false);
 user_pref("network.proxy.type", 0);
+P
+if [ -n "$IDLE" ]; then cat >> "$work/prof/user.js" <<'P'
+user_pref("extensions.background.idle.timeout", 2000);
+user_pref("network.captive-portal-service.enabled", false);
+user_pref("network.connectivity-service.enabled", false);
+user_pref("services.settings.server", "http://127.0.0.1:9/");
+user_pref("app.update.enabled", false);
+user_pref("app.update.auto", false);
+user_pref("browser.safebrowsing.malware.enabled", false);
+user_pref("browser.safebrowsing.phishing.enabled", false);
+user_pref("browser.safebrowsing.downloads.enabled", false);
+user_pref("browser.safebrowsing.provider.mozilla.updateURL", "");
+user_pref("extensions.getAddons.cache.enabled", false);
+user_pref("extensions.update.enabled", false);
+user_pref("extensions.systemAddon.update.enabled", false);
+user_pref("toolkit.telemetry.enabled", false);
+user_pref("datareporting.healthreport.uploadEnabled", false);
+user_pref("browser.newtabpage.enabled", false);
+user_pref("browser.region.network.url", "");
+user_pref("browser.search.update", false);
+user_pref("network.dns.disablePrefetch", true);
+user_pref("network.prefetch-next", false);
+user_pref("network.predictor.enabled", false);
+user_pref("messaging-system.rsexperimentloader.enabled", false);
+user_pref("network.trr.mode", 5);
+user_pref("privacy.query_stripping.enabled", false);
+user_pref("browser.topsites.contile.enabled", false);
+user_pref("network.http.speculative-parallel-limit", 0);
+P
+fi
+cat >> "$work/prof/user.js" <<'P'
 user_pref("browser.dom.window.dump.enabled", true);
 user_pref("devtools.console.stdout.content", true);
 P
 firefox --headless --no-remote --profile "$work/prof" about:blank >"$work/ff.log" 2>&1 & fpid=$!
 i=0
+if [ -n "$IDLE" ]; then
+  while [ $i -lt 80 ] && ! grep -q "/late" "$work/log" 2>/dev/null; do i=$((i+1)); sleep 0.5; done
+  sleep 1
+  sort -u "$work/log" 2>/dev/null | grep late | sed 's/^/  proxy saw: /'
+  rc=0; grep -E "^E2E (LOGSTART|SUSPEND)" "$work/ff.log" | sed "s/^/  /"
+  if grep -q 'GET http://www.alpha.test/late auth=1' "$work/log" 2>/dev/null; then
+    echo "ok   routed after the background was suspended"
+  else echo "FAIL not routed after the background was suspended"; rc=1; fi
+  # after a suspension the next start must get the log back
+  case $(awk '/^E2E SUSPEND/ { s = 1 } s && /^E2E LOGSTART/ { print ($3 > 0 ? "kept" : "lost"); exit }
+              END { if (!s) print "nosuspend" }' "$work/ff.log") in
+    kept) echo "ok   the log survived the suspension" ;;
+    lost) echo "FAIL the log was lost with the suspension"; rc=1 ;;
+    *)    echo "FAIL Firefox did not suspend the background: the test proves nothing"; rc=1 ;;
+  esac
+  [ $rc = 0 ] && echo "E2E IDLE OK" || echo "E2E IDLE FAILED"
+  exit $rc
+fi
 while [ $i -lt 80 ] && ! grep -q "E2E DONE" "$work/ff.log"; do   # pages, then the log and pictures
   i=$((i+1)); sleep 0.5
 done

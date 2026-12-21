@@ -91,14 +91,33 @@ browser.webRequest.onErrorOccurred.addListener((details) => {
 /* ---------------------------------------------------------------- log */
 
 /*
- * The last LOG_MAX routing decisions, in memory only (gone with the
- * background page), pushed live to open log windows over a port "log".
+ * The last LOG_MAX routing decisions, pushed live to open log windows over a
+ * port "log".  Mirrored to storage.session (memory only, until Firefox quits)
+ * so the log survives Firefox suspending this background page when idle.
+ * seq grows across such restarts: it starts from the clock.
  */
 const LOG_MAX = 1000;
 const log = [];
 const logByReq = new Map();         /* requestId -> its latest entry */
 const logPorts = new Set();
-let logSeq = 0;
+let logSeq = Date.now() * 1000;
+let logSaveTimer = null;
+
+const logReady = browser.storage.session.get("log").then((r) => {
+  if (Array.isArray(r.log) && r.log.length) {
+    const newer = log.splice(0);
+    log.push(...r.log.filter((e) => e.seq < (newer.length ? newer[0].seq : Infinity)), ...newer);
+    log.splice(0, Math.max(0, log.length - LOG_MAX));
+  }
+}).catch(() => {});
+
+function logSave() {
+  if (logSaveTimer) return;
+  logSaveTimer = setTimeout(() => {
+    logSaveTimer = null;
+    browser.storage.session.set({ log }).catch(() => {});
+  }, 1000);
+}
 
 function logPost(m) {
   for (const p of logPorts) p.postMessage(m);
@@ -120,6 +139,7 @@ function logRequest(details, d) {
   }
   logByReq.set(e.req, e);
   logPost({ add: e });
+  logSave();
 }
 
 function logUpdate(req, patch) {
@@ -128,6 +148,7 @@ function logUpdate(req, patch) {
   Object.assign(e, patch);
   if (patch.status !== undefined || patch.error) logByReq.delete(req);
   logPost({ upd: e });
+  logSave();
 }
 
 browser.runtime.onConnect.addListener((port) => {
@@ -135,9 +156,11 @@ browser.runtime.onConnect.addListener((port) => {
   logPorts.add(port);
   port.onDisconnect.addListener(() => logPorts.delete(port));
   port.onMessage.addListener((m) => {
-    if (m && m.cmd === "clear") { log.length = 0; logByReq.clear(); logPost({ cleared: true }); }
+    if (m && m.cmd === "clear") {
+      log.length = 0; logByReq.clear(); logSave(); logPost({ cleared: true });
+    }
   });
-  port.postMessage({ init: log, max: LOG_MAX });
+  logReady.then(() => port.postMessage({ init: log, max: LOG_MAX }));
 });
 
 /* -------------------------------------------------------------- badge */

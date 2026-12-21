@@ -195,7 +195,15 @@
     "message": "No requests yet - open or reload a page."
   },
   "logHint": {
-    "message": "Kept in memory only: the last $A$ requests, gone when Firefox restarts.",
+    "message": "The last $A$ requests, kept only until Firefox restarts (never written to disk).",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAllHidden": {
+    "message": "All $A$ requests are hidden by the filters above.",
     "placeholders": {
       "a": {
         "content": "$1"

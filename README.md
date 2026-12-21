@@ -25,7 +25,7 @@ about:addons -> gear -> "Install Add-on From File".
 - **Log** (popup -> Log): every request with its route (which proxy or
   direct), why (rule set and pattern, site button, default), the result
   (status or error) - filter by text, proxy/direct/errors, this tab only.
-  Kept in memory only, the last 1000 requests.
+  The last 1000 requests, kept until Firefox restarts (never written to disk).
 - **Settings** (about:addons -> yaFxyPxy -> Options): proxies (the radio button
   picks the active one), the per-site switches, rule sets, a URL tester,
   export/import.
@@ -61,6 +61,7 @@ direct (an option).
     ./build.sh [outdir]          # -> yafxypxy-<version>.xpi (unsigned)
     tests/run-unit.sh            # pattern/routing logic, headless Firefox
     tests/run-e2e.sh             # installs a test build, routes pages to a local test proxy
+    IDLE=1 tests/run-e2e.sh      # the same after Firefox suspends the background script (~40 s)
 
 Signing (AMO API keys in `~/.netrc` as
 `machine addons.mozilla.org login <JWT issuer> password <JWT secret>`):

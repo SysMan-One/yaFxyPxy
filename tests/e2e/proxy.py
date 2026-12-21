@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Test HTTP proxy for tests/run-e2e.sh: logs "METHOD target auth=<0|1>" per request.
-Requires Basic u:pw (answers 407 first), answers every request 200 "ok"."""
+Requires Basic u:pw (answers 407 first), answers every request 200 "ok";
+the page /a goes on to /late by itself after 20 s (for the IDLE=1 test)."""
 import base64, sys, http.server, socketserver
 
 LOG = sys.argv[2]
@@ -19,6 +20,8 @@ class H(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             return
         body = b"<title>ok</title>ok"
+        if self.path.endswith("/a"):
+            body += b'<meta http-equiv="refresh" content="20;url=/late">'
         self.send_response(200)
         self.send_header("Content-Type", "text/html")
         self.send_header("Content-Length", str(len(body)))

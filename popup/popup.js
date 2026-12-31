@@ -107,10 +107,18 @@ $("add").addEventListener("click", async () => {
   changed();
 });
 
-$("openlog").addEventListener("click", (e) => {
+/* the log window comes back with the size and place it was left with (stored by log.js) */
+$("openlog").addEventListener("click", async (e) => {
   e.preventDefault();
-  browser.windows.create({ type: "popup", width: 1100, height: 600,
-    url: browser.runtime.getURL("log/log.html") + (tab && tab.id >= 0 ? "?tab=" + tab.id : "") });
+  const o = { type: "popup", width: 1100, height: 600,
+    url: browser.runtime.getURL("log/log.html") + (tab && tab.id >= 0 ? "?tab=" + tab.id : "") };
+  try {
+    const g = (await browser.storage.local.get("logWindow")).logWindow;
+    const ok = (v, lo, hi) => Number.isFinite(v) && v >= lo && v <= hi;
+    if (g && ok(g.width, 320, 10000) && ok(g.height, 200, 10000)) { o.width = g.width; o.height = g.height; }
+    if (g && ok(g.left, -10000, 10000) && ok(g.top, -10000, 10000)) { o.left = g.left; o.top = g.top; }
+  } catch (err) { /* defaults */ }
+  browser.windows.create(o);
   window.close();
 });
 

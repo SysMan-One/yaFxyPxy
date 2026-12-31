@@ -106,5 +106,8 @@ logged 'proxy http://www.alpha.test/a 200 rule 1' "alpha via proxy, 200, rule, p
 logged 'direct http://beta.test/b NS_ERROR_UNKNOWN_HOST default' "beta direct, DNS error, default"
 logged 'proxy http://sub.gamma.test/g 200 site' "gamma via proxy by the site button"
 logged 'direct http://alpha.ru/r [A-Z_]* rule' "alpha.ru direct by rule"
+grep "^E2E COLS " "$work/ff.log" | sed 's/^E2E COLS /  cols: /'
+grep -q "^E2E COLS ok" "$work/ff.log" || rc=1
+if grep -q "^E2E COLS FAIL" "$work/ff.log"; then echo "FAIL log page columns"; rc=1; fi
 [ $rc = 0 ] && echo "E2E OK" || { echo "E2E FAILED"; grep -E "E2E|yaFxyPxy|Error" "$work/ff.log" | head -20; }
 exit $rc

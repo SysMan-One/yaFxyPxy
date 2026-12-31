@@ -19,27 +19,22 @@
     <label class="check" id="tabbox" hidden><input type="checkbox" id="onlytab"> <span id="tablabel"></span></label>
     <span class="grow"></span>
     <span id="count" class="hint"></span>
+    <button id="resetcols" data-i18n="logColReset" data-i18n-title="logColResetTip"></button>
     <button id="pause" data-i18n="logPause"></button>
     <button id="clear" data-i18n="logClear"></button>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th data-i18n="logTime"></th>
-        <th data-i18n="logRoute"></th>
-        <th data-i18n="logMethod"></th>
-        <th>URL</th>
-        <th data-i18n="logType"></th>
-        <th data-i18n="logResult"></th>
-        <th data-i18n="logReason"></th>
-      </tr>
-    </thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <p id="empty" class="hint"></p>
-  <p id="hint" class="hint"></p>
+  <div id="scroll">
+    <table id="grid">
+      <colgroup id="cols"></colgroup>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="hint"></p>
+    <p id="hint" class="hint"></p>
+  </div>
 
   <script src="../lib/rules.js"></script>
+  <script src="../lib/errors.js"></script>
   <script src="../lib/ui.js"></script>
   <script src="log.js"></script>
 </body>

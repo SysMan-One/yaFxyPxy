@@ -85,5 +85,15 @@ eq(route(c, "http://[fd00::5]/"), "direct", "v6 ula local");
 eq(YFP.compileRuleSet({ patterns: "a.com\nb c\n!x.com\n#\n" }).errors.length, 1, "error count");
 eq(YFP.suggestPattern("https://www.Kino.RU:8443/x"), "kino.ru", "suggest");
 
+/* lib/errors.js */
+eq(YFE.lookup("NS_ERROR_ABORT"), { key: "err_NS_ERROR_ABORT", who: "page" }, "err abort");
+eq(YFE.lookup("NS_ERROR_PROXY_AUTHENTICATION_FAILED").who, "proxy", "err proxy auth");
+eq(YFE.lookup("NS_ERROR_PROXY_NOT_FOUND").key, "err_PROXY_GENERIC", "err proxy generic");
+eq(YFE.lookup("SEC_ERROR_OCSP_BAD_HTTP_RESPONSE").key, "err_TLS_GENERIC", "err tls generic");
+eq(YFE.lookup("SSL_ERROR_BAD_CERT_DOMAIN").key, "err_SSL_ERROR_BAD_CERT_DOMAIN", "err tls specific");
+eq(YFE.lookup("toString"), null, "err no prototype leak");
+eq(YFE.lookup("NS_ERROR_SOMETHING_NEW"), null, "err unknown shown as is");
+eq(YFE.lookup(undefined), null, "err empty");
+
 out((fails ? "UNIT FAILED " : "UNIT OK ") + (n - fails) + "/" + n);
 window.close();

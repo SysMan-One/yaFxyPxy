@@ -359,5 +359,149 @@
   },
   "optBadProxy": {
     "message": "host and port are required"
+  },
+  "err_NS_ERROR_ABORT": {
+    "message": "Firefox's generic \"the operation was aborted\": the request was cancelled before it finished. Typical causes: the page, a navigation or reload, an extension or content blocker, a newer request that replaced it. Usually not a network failure."
+  },
+  "err_NS_BINDING_ABORTED": {
+    "message": "The load was cancelled (the tab was closed or navigated away, the page stopped it). Not a network failure."
+  },
+  "err_NS_ERROR_NET_RESET": {
+    "message": "The connection was established, but the other side closed or reset it before sending any data (Firefox's own wording: no data was ever received)."
+  },
+  "err_NS_ERROR_NET_INTERRUPT": {
+    "message": "The connection broke in the middle of the transfer."
+  },
+  "err_NS_ERROR_NET_TIMEOUT": {
+    "message": "No answer in time: the server (or the proxy) did not respond."
+  },
+  "err_NS_ERROR_CONNECTION_REFUSED": {
+    "message": "The server actively refused the connection (nothing listens on that port, or a firewall rejects it)."
+  },
+  "err_NS_ERROR_UNKNOWN_HOST": {
+    "message": "The host name could not be resolved (DNS). Check the name and the DNS; with a proxy that resolves names, the proxy side too."
+  },
+  "err_NS_ERROR_UNKNOWN_PROXY_HOST": {
+    "message": "The proxy's own host name could not be resolved: check the proxy host in the settings."
+  },
+  "err_NS_ERROR_PROXY_CONNECTION_REFUSED": {
+    "message": "The proxy refused the connection or the tunnel: it is down, the port is wrong, or it denies this target."
+  },
+  "err_NS_ERROR_PROXY_AUTHENTICATION_FAILED": {
+    "message": "The proxy rejected the login or password (or wants one that is not set)."
+  },
+  "err_NS_ERROR_PROXY_BAD_GATEWAY": {
+    "message": "The proxy answered 502: it could not reach the target server."
+  },
+  "err_NS_ERROR_PROXY_GATEWAY_TIMEOUT": {
+    "message": "The proxy answered 504: the target did not respond to it in time."
+  },
+  "err_NS_ERROR_PROXY_FORBIDDEN": {
+    "message": "The proxy answered 403: it forbids this request or target."
+  },
+  "err_NS_ERROR_PROXY_TOO_MANY_REQUESTS": {
+    "message": "The proxy answered 429: too many requests, slow down."
+  },
+  "err_NS_ERROR_PROXY_SERVICE_UNAVAILABLE": {
+    "message": "The proxy answered 503: it is overloaded or unavailable."
+  },
+  "err_NS_ERROR_OFFLINE": {
+    "message": "Firefox is in offline mode (File > Work Offline) or has no network."
+  },
+  "err_NS_ERROR_DOCUMENT_NOT_CACHED": {
+    "message": "The page was asked from the cache only (e.g. Back while offline) and is not there."
+  },
+  "err_NS_ERROR_CORRUPTED_CONTENT": {
+    "message": "The received data is damaged: a wrong encoding or a cut-off body (a proxy or server fault)."
+  },
+  "err_NS_ERROR_INTERCEPTION_FAILED": {
+    "message": "A service worker of the site failed to answer the request. The site's fault."
+  },
+  "err_NS_ERROR_REDIRECT_LOOP": {
+    "message": "Too many redirects, or they go in a circle. The site's fault (often cookies)."
+  },
+  "err_NS_ERROR_NET_PARTIAL_TRANSFER": {
+    "message": "The body ended before the announced length: the transfer was cut."
+  },
+  "err_NS_ERROR_NET_INADEQUATE_SECURITY": {
+    "message": "The server's HTTP/2 connection uses too weak encryption settings; Firefox refuses it."
+  },
+  "err_NS_ERROR_CONTENT_BLOCKED": {
+    "message": "Blocked by a content blocker (tracking protection or an extension)."
+  },
+  "err_NS_ERROR_BLOCKED_BY_POLICY": {
+    "message": "Blocked by the browser's enterprise policy."
+  },
+  "err_NS_ERROR_PORT_ACCESS_NOT_ALLOWED": {
+    "message": "Firefox does not allow connections to this port (a restricted port)."
+  },
+  "err_NS_ERROR_FAILURE": {
+    "message": "A generic failure with no detail from Firefox; look at the neighbouring requests and the proxy."
+  },
+  "err_NS_ERROR_NOT_AVAILABLE": {
+    "message": "A generic \"not available\": the resource or the connection could not be provided."
+  },
+  "err_SEC_ERROR_UNKNOWN_ISSUER": {
+    "message": "The certificate's issuer is not recognized (a corporate or self-made authority, or an intercepting proxy)."
+  },
+  "err_SEC_ERROR_EXPIRED_CERTIFICATE": {
+    "message": "The server's certificate has expired (or the computer's clock is wrong)."
+  },
+  "err_SEC_ERROR_REVOKED_CERTIFICATE": {
+    "message": "The certificate was revoked by its authority."
+  },
+  "err_SEC_ERROR_UNTRUSTED_ISSUER": {
+    "message": "The certificate's issuer has been marked as not trusted by the user (in Firefox's certificate settings)."
+  },
+  "err_SEC_ERROR_UNTRUSTED_CERT": {
+    "message": "The certificate has been marked as not trusted by the user (in Firefox's certificate settings)."
+  },
+  "err_SSL_ERROR_BAD_CERT_DOMAIN": {
+    "message": "The requested host name does not match the server's certificate."
+  },
+  "err_SSL_ERROR_NO_CYPHER_OVERLAP": {
+    "message": "No common encryption suite with the server."
+  },
+  "err_SSL_ERROR_PROTOCOL_VERSION_ALERT": {
+    "message": "The peer reports an incompatible or unsupported protocol version (a TLS version Firefox accepts is not offered)."
+  },
+  "err_SSL_ERROR_RX_RECORD_TOO_LONG": {
+    "message": "A TLS record longer than allowed was received. Typically the other side does not speak TLS there (plain HTTP on an HTTPS port, or a proxy answering in plain text)."
+  },
+  "err_MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT": {
+    "message": "The certificate is self-signed."
+  },
+  "err_MOZILLA_PKIX_ERROR_MITM_DETECTED": {
+    "message": "Something between you and the site (an antivirus, a proxy) substitutes certificates."
+  },
+  "err_TLS_GENERIC": {
+    "message": "A certificate or secure-connection (TLS) problem; the exact code says which. Open the site's page for details."
+  },
+  "errWho_proxy": {
+    "message": "points to: the proxy"
+  },
+  "errWho_network": {
+    "message": "points to: the network or the server"
+  },
+  "errWho_page": {
+    "message": "points to: the page, browser or an extension"
+  },
+  "errWho_tls": {
+    "message": "points to: the certificate or secure connection"
+  },
+  "errWho_other": {
+    "message": "points to: not specific"
+  },
+  "logColReset": {
+    "message": "Reset columns"
+  },
+  "logColResetTip": {
+    "message": "Restore the default column widths and order"
+  },
+  "logColTip": {
+    "message": "Drag to move (Alt+Left/Right), drag the edge to resize, double-click the edge to fit the content"
+  },
+  "err_PROXY_GENERIC": {
+    "message": "The proxy answered the tunnel request with an HTTP error status (the number is in the code name, e.g. 407 auth, 502 bad gateway); see the proxy's log."
   }
 }

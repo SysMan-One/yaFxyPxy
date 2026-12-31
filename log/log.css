@@ -1,16 +1,28 @@
-body { padding: 0 0 20px; }
-.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; align-items: center;
-       padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.bar .check { margin-top: 0; display: inline-flex; gap: 4px; align-items: center; }
-#filter { width: 320px; }
-.grow { flex: 1; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center;
+       padding: 6px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .check { margin-top: 0; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+#filter { flex: 1 1 140px; min-width: 100px; max-width: 360px; }
+.grow { flex: 1 1 0; }
+/* the body scrolls, the header row stays; widths live on <col>, so a resize step touches no cell */
+#scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 12px; table-layout: fixed; }
-th { text-align: left; font-weight: 600; color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--line); }
-th:nth-child(1) { width: 80px; } th:nth-child(2) { width: 190px; } th:nth-child(3) { width: 55px; }
-th:nth-child(5) { width: 95px; } th:nth-child(6) { width: 190px; } th:nth-child(7) { width: 230px; }
+th { position: sticky; top: 0; z-index: 1; background: var(--bg); text-align: left; font-weight: 600;
+     color: var(--muted); padding: 4px 10px 4px 6px; border-bottom: 1px solid var(--line);
+     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: grab; user-select: none; }
+th:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+th.dragging { opacity: .5; }
+th.drop-before { box-shadow: inset 3px 0 0 var(--accent); }
+th.drop-after { box-shadow: inset -3px 0 0 var(--accent); }
+th.filler { cursor: default; }
+th .grip { position: absolute; top: 0; right: 0; bottom: 0; width: 7px; cursor: col-resize; }
+th .grip:hover, th .grip.on { background: var(--accent); opacity: .5; }
 td { padding: 3px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 tr.proxy td.route { color: var(--accent); font-weight: 600; }
 tr.direct td.route { color: var(--muted); }
 tr.bad td.result { color: var(--err); font-weight: 600; }
 td.url { font-family: ui-monospace, monospace; }
+td.result[title] { cursor: help; }
 #empty, #hint { padding: 0 12px; }
+th > span { display: inline-block; }

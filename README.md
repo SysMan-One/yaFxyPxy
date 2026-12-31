@@ -28,6 +28,11 @@ about:addons -> gear -> "Install Add-on From File".
   direct), why (rule set and pattern, site button, default), the result
   (status or error) - filter by text, proxy/direct/errors, this tab only.
   The last 1000 requests, kept until Firefox restarts (never written to disk).
+  The window is freely resizable and comes back with its last size and place;
+  Ctrl+/Ctrl- zoom works.  Columns: drag a header to move it (or Alt+Left/Right on a
+  focused header), drag the header's right edge to resize, double-click the edge to
+  fit the content; "Reset columns" restores the defaults.  Widths and order are kept
+  in the extension storage.  Hover an error in the Result column for what it means.
 - **Settings** (about:addons -> yaFxyPxy -> Options): proxies (the radio button
   picks the active one), the per-site switches, rule sets, a URL tester,
   export/import.
@@ -46,6 +51,36 @@ direct (an option).
     10.0.0.0/8  fd00::/8  192.168.1.10      hosts given as IP literals
     !mail.google.com    exception inside the set
     # comment
+
+## What the errors in the log mean
+
+The Result column shows Firefox's own error code; hover it for the explanation.
+"Points to" is where to look first (codes from Firefox's `ErrorList.py`).
+
+| Code | Meaning | Points to |
+|---|---|---|
+| `NS_ERROR_ABORT`, `NS_BINDING_ABORTED` | cancelled before it finished (page, navigation, reload, extension, blocker, a newer request); usually not a failure | page |
+| `NS_ERROR_NET_RESET` | connection made, closed/reset before any data | network or server |
+| `NS_ERROR_NET_INTERRUPT`, `NS_ERROR_NET_PARTIAL_TRANSFER` | transfer cut in the middle | network |
+| `NS_ERROR_NET_TIMEOUT` | no answer in time | network, server or proxy |
+| `NS_ERROR_CONNECTION_REFUSED` | the server refused the connection | server |
+| `NS_ERROR_UNKNOWN_HOST` | name not resolved (DNS) | network |
+| `NS_ERROR_UNKNOWN_PROXY_HOST` | the proxy's own name not resolved | proxy settings |
+| `NS_ERROR_PROXY_CONNECTION_REFUSED` | the proxy refused the connection | proxy |
+| `NS_ERROR_PROXY_AUTHENTICATION_FAILED` (407) | login/password rejected | proxy |
+| `NS_ERROR_PROXY_BAD_GATEWAY` / `_GATEWAY_TIMEOUT` (502/504) | the proxy could not reach / waited for the target | proxy |
+| other `NS_ERROR_PROXY_*` | the proxy answered with that HTTP status | proxy |
+| `NS_ERROR_OFFLINE` | Firefox is offline | browser |
+| `NS_ERROR_DOCUMENT_NOT_CACHED` | cache-only load, not in the cache | page |
+| `NS_ERROR_CORRUPTED_CONTENT` | damaged data (encoding, cut body) | proxy or server |
+| `NS_ERROR_INTERCEPTION_FAILED` | the site's service worker failed | page |
+| `NS_ERROR_REDIRECT_LOOP` | too many or circular redirects | page |
+| `NS_ERROR_NET_INADEQUATE_SECURITY` | HTTP/2 with too weak TLS settings | server |
+| `NS_ERROR_CONTENT_BLOCKED`, `_BLOCKED_BY_POLICY`, `_PORT_ACCESS_NOT_ALLOWED` | blocked by a blocker / policy / restricted port | browser |
+| `SEC_ERROR_*`, `SSL_ERROR_*`, `MOZILLA_PKIX_ERROR_*` | certificate or TLS problem (unknown issuer, expired, wrong name, self-signed, no common cipher...) | server, or a proxy/antivirus that replaces certificates |
+| `NS_ERROR_FAILURE`, `NS_ERROR_NOT_AVAILABLE` | generic, no detail | look at neighbouring requests and the proxy |
+
+Unknown codes are shown as they are.
 
 ## Notes
 
